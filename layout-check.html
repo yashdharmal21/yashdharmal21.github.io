@@ -1,0 +1,7 @@
+<meta name="robots" content="noindex"><!doctype html><title>Portfolio layout checks</title><style>body{margin:0;display:flex;gap:10px}iframe{border:1px solid black;display:block}</style>
+<script type=module>
+for(const w of [320,390,768,1024,1440]){
+let col=document.createElement('div');let log=document.createElement('div');let frame=document.createElement('iframe');frame.width=w;frame.height=820;frame.src='./';col.append(log,frame);document.body.append(col);
+frame.onload=()=>{let doc=frame.contentDocument;let measure=()=>{let d=doc.documentElement;log.textContent=w+' px. Overflow '+(d.scrollWidth-d.clientWidth)+'px. '+[...doc.querySelectorAll('a,button')].filter(el=>el.getBoundingClientRect().right>d.clientWidth+1).map(el=>el.innerText).join(', ')};measure();frame.contentWindow.addEventListener('hashchange',measure)}
+}
+</script>
